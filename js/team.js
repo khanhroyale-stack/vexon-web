@@ -1,5 +1,6 @@
-/* VEXON leadership – 2 people (client request). Text in vi / en / zh (Traditional).
-   CEO profile = the CEO's own Lidovit profile without the education section; career history removed for both (client request 2026-12-14). */
+/* VEXON leadership – 3 people (client request). Text in vi / en / zh (Traditional).
+   CEO profile = the CEO's own Lidovit profile without the education section; career history removed for both (client request 2026-12-14).
+   Nguyễn Thị Thêm added 2026-12-16 (client request). */
 window.VX_TEAM = [
   {
     id: 'nguyen-viet-minh-chau',
@@ -50,6 +51,31 @@ window.VX_TEAM = [
       vi: '“Chiến lược rõ – Thị trường rộng – Đội ngũ mạnh.” Trong kinh doanh: đi đường dài bằng chiến lược rõ ràng, mỗi bước mở rộng thị trường đều có tính toán. Trong điều hành: con người là gốc – năng suất và chất lượng đến từ một đội ngũ được đào tạo và được trao quyền. Trong cuộc sống: làm việc tận tâm, sống chân thành, luôn học hỏi để tiến bộ mỗi ngày.',
       en: '“Clear strategy – wide market – strong team.” In business: go the distance with a clear strategy, and make every step of market expansion a considered one. In management: people come first — productivity and quality come from a team that is trained and empowered. In life: work with dedication, live sincerely and keep learning every day.',
       zh: '「策略清晰・市場寬廣・團隊堅強。」經營上：以清晰策略走長遠的路，每一步市場拓展都經過深思熟慮。管理上：以人為本——產能與品質來自受過訓練且獲得授權的團隊。生活上：用心工作、真誠待人，每天學習、持續進步。'
+    }
+  },
+  {
+    id: 'nguyen-thi-them',
+    name: { vi: 'Nguyễn Thị Thêm', en: 'Nguyen Thi Them', zh: 'Nguyễn Thị Thêm' },
+    tag: { vi: 'Logistics', en: 'Logistics', zh: 'Logistics' },
+    area: { vi: 'Điều hành & chiến lược', en: 'Management & strategy', zh: '經營與策略' },
+    title: { vi: 'Giám đốc Logistics (Logistics Director)', en: 'Logistics Director', zh: '物流總監（Logistics Director）' },
+    short: {
+      vi: 'Phụ trách quản lý, điều hành vận tải và tổ chức hoạt động chuỗi cung ứng, tối ưu hóa quy trình logistics, đảm bảo an toàn, đúng tiến độ và hiệu quả chi phí tại VEXON.',
+      en: 'Manages transport operations and supply chain activities at VEXON, optimising logistics processes for safety, on-time delivery and cost efficiency.',
+      zh: '負責 VEXON 的運輸管理與供應鏈運作，優化物流流程，確保安全、準時與成本效益。'
+    },
+    bio: {
+      vi: ['Nguyễn Thị Thêm là nhà quản lý giàu kinh nghiệm trong lĩnh vực Logistics. Với hơn 10 năm kinh nghiệm, chị sở hữu chuyên môn vững vàng và kinh nghiệm thực tiễn sâu rộng trong quản lý, điều hành vận tải và tổ chức hoạt động chuỗi cung ứng.',
+           'Trong quá trình công tác, chị luôn nỗ lực tối ưu hóa quy trình logistics, nâng cao năng lực vận hành, đảm bảo an toàn, đúng tiến độ và hiệu quả chi phí, đóng góp trực tiếp vào sự phát triển và mở rộng chuỗi cung ứng của VEXON.'],
+      en: ['Nguyen Thi Them is an experienced manager in the logistics field. With more than 10 years of experience, she brings solid expertise and extensive hands-on experience in transport management and operations and in organising supply chain activities.',
+           'Throughout her career she has worked to optimise logistics processes, strengthen operating capacity and ensure safety, on-time delivery and cost efficiency, contributing directly to the development and expansion of VEXON\'s supply chain.'],
+      zh: ['Nguyễn Thị Thêm 是物流領域經驗豐富的管理者，擁有超過 10 年資歷，在運輸管理與調度、供應鏈運作組織方面具備扎實的專業能力與豐富的實務經驗。',
+           '工作中，她持續優化物流流程、提升營運能力，確保安全、準時與成本效益，直接推動 VEXON 供應鏈的發展與擴展。']
+    },
+    motto: {
+      vi: 'Lấy hiệu quả làm mục tiêu – Lấy con người làm nền tảng – Lấy sự hài lòng của khách hàng làm thước đo.',
+      en: 'Efficiency as the goal – people as the foundation – customer satisfaction as the measure.',
+      zh: '以效率為目標，以人為根本，以客戶滿意為衡量標準。'
     }
   }
 ];

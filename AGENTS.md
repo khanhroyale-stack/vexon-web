@@ -52,7 +52,7 @@ Làm sau, không gấp:
 ## Cách cập nhật web
 
 1. Sửa file trong `D:\vexon-web`.
-2. Nếu sửa CSS hoặc JS, tăng số `?v=` tương ứng trong `index.html` (hiện tại: `style.css?v=2`, `team.js?v=2`, `main.js?v=3`).
+2. Nếu sửa CSS hoặc JS, tăng số `?v=` tương ứng trong `index.html` (hiện tại: `style.css?v=3`, `team.js?v=3`, `main.js?v=3`).
 3. Xem thử: `npx wrangler dev`, mở địa chỉ nó in ra. Kiểm tra cả 3 ngôn ngữ và màn hình điện thoại.
 4. Commit và push lên `main`. Khi đã nối Cloudflare, push là **lên web thật ngay**.
 5. Nếu lỗi: Cloudflare → Worker `vexon` → Deployments → chọn bản cũ → Rollback.
