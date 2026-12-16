@@ -25,7 +25,7 @@ Web mới **đã chạy trên vexon.vn**. Việc đang làm dở: nối GitHub v
 ## Các file cần biết
 
 - `index.html`, `css/style.css`, `js/main.js`, `js/team.js`, `img/`: nội dung web.
-- `js/main.js` dòng 16, `FORM_KEY`: khóa Web3Forms cho form báo giá. Đang để trống nên form mở ứng dụng email của khách, gửi tới vexoncompany68@gmail.com.
+- `js/main.js` dòng 16, `FORM_KEY`: khóa Web3Forms cho form báo giá, yêu cầu của khách gửi thẳng về email đã tạo khóa. Nếu gửi lỗi, form mở ứng dụng email của khách, gửi tới vexoncompany68@gmail.com.
 - `_redirects`: chuyển các link của web cũ sang phần tương ứng trên web mới.
 - `sw.js`: xóa bộ nhớ đệm và gỡ service worker của web cũ khỏi máy khách từng vào. **Không xóa.**
 - `wrangler.jsonc`: tên Worker, tên miền, trang 404. `name` phải là `vexon`.
@@ -44,7 +44,7 @@ Web mới **đã chạy trên vexon.vn**. Việc đang làm dở: nối GitHub v
 
 Làm sau, không gấp:
 
-- Form báo giá: lấy khóa Web3Forms rồi điền vào `FORM_KEY`. Người dùng đã nói để sau.
+- Form báo giá: đã điền khóa Web3Forms ngày 16/12/2026. Cần gửi thử một yêu cầu trên vexon.vn và xác nhận thư về vexoncompany68@gmail.com.
 - `www.vexon.vn` chưa chạy. Người dùng chỉ cần `vexon.vn`.
 - Chưa bật "Always Use HTTPS" (`http://vexon.vn` chưa tự chuyển sang `https://`).
 - Nhờ công ty xác nhận các con số (99,8%, 85%...) và tên, ảnh đối tác Marmon được phép đăng.
@@ -52,7 +52,7 @@ Làm sau, không gấp:
 ## Cách cập nhật web
 
 1. Sửa file trong `D:\vexon-web`.
-2. Nếu sửa CSS hoặc JS, tăng số `?v=` tương ứng trong `index.html` (hiện tại: `style.css?v=3`, `team.js?v=3`, `main.js?v=3`).
+2. Nếu sửa CSS hoặc JS, tăng số `?v=` tương ứng trong `index.html` (hiện tại: `style.css?v=3`, `team.js?v=3`, `main.js?v=4`).
 3. Xem thử: `npx wrangler dev`, mở địa chỉ nó in ra. Kiểm tra cả 3 ngôn ngữ và màn hình điện thoại.
 4. Commit và push lên `main`. Khi đã nối Cloudflare, push là **lên web thật ngay**.
 5. Nếu lỗi: Cloudflare → Worker `vexon` → Deployments → chọn bản cũ → Rollback.

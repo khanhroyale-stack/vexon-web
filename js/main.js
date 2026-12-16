@@ -13,7 +13,7 @@
   const MAIL = 'vexoncompany68@gmail.com';
   /* Web3Forms access key (https://web3forms.com). Requests are emailed to the address the key was created for.
      While empty, the form opens the visitor's email app instead. */
-  const FORM_KEY = '';
+  const FORM_KEY = 'ce022dc4-b933-448e-9bba-d60b7aecd9be';
   const WA = 'https://wa.me/qr/5HLLGOSC5FNHI1';
 
   let lang = 'vi';
