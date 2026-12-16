@@ -1,0 +1,15 @@
+# Các file không đưa lên web (chỉ dùng cho Git và Cloudflare)
+.git
+.gitignore
+.gitattributes
+.github
+.claude
+.wrangler
+.assetsignore
+node_modules
+wrangler.jsonc
+package.json
+package-lock.json
+*.md
+.env*
+.dev.vars*

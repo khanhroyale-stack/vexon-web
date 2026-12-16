@@ -1,0 +1,13 @@
+# Link của web cũ -> phần tương ứng trên web mới
+/gioi-thieu/ /#about 301
+/dong-goi-bao-bi/ /#solutions 301
+/logistics-giao-hang/ /#solutions 301
+/chat-luong/ /#capability 301
+/gia-cong-theo-ban-ve/ /#fastener 301
+/lien-he-bao-gia/ /#contact 301
+/en/request-quote/ /?lang=en#contact 301
+/zh/request-quote/ /?lang=zh#contact 301
+/san-pham/* /#fastener 301
+/kien-thuc/* / 301
+/en/* /?lang=en 301
+/zh/* /?lang=zh 301

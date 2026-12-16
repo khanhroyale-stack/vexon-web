@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Phải trùng tên Worker trên Cloudflare
+  "name": "vexon",
+  "compatibility_date": "2026-12-01",
+  // Giữ link thử vexon.<tài khoản>.workers.dev
+  "workers_dev": true,
+  // Tên miền chính
+  "routes": [{ "pattern": "vexon.vn", "custom_domain": true }],
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
