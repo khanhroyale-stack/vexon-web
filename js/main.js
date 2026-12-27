@@ -69,7 +69,7 @@
     box.innerHTML = window.VX_TEAM.map(p => `
       <article class="leader">
         <button type="button" class="leader__photo" data-person="${p.id}" aria-label="${esc(pick(L.more))}: ${esc(pick(p.name))}">
-          <img src="/img/team/${p.id}.jpg?v=1" alt="${esc(pick(p.name))}" loading="lazy">
+          <img src="/img/team/${p.id}.webp" alt="${esc(pick(p.name))}" loading="lazy">
           <span class="leader__tag">${esc(pick(p.tag))}</span>
         </button>
         <div class="leader__body">
@@ -86,7 +86,7 @@
     if (!p) return;
     document.getElementById('drawer-body').innerHTML = `
       <div class="dr-head">
-        <img src="/img/team/${p.id}.jpg?v=1" alt="${esc(pick(p.name))}">
+        <img src="/img/team/${p.id}.webp" alt="${esc(pick(p.name))}">
         <div>
           <p class="leader__area">${esc(pick(p.area))}</p>
           <h3 id="dr-name">${esc(pick(p.name))}</h3>
