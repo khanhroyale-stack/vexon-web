@@ -5,9 +5,9 @@
 /chat-luong/ /#capability 301
 /gia-cong-theo-ban-ve/ /#fastener 301
 /lien-he-bao-gia/ /#contact 301
-/en/request-quote/ /?lang=en#contact 301
-/zh/request-quote/ /?lang=zh#contact 301
+/en/request-quote/ /en#contact 301
+/zh/request-quote/ /zh#contact 301
 /san-pham/* /#fastener 301
 /kien-thuc/* / 301
-/en/* /?lang=en 301
-/zh/* /?lang=zh 301
+/en/* /en 301
+/zh/* /zh 301

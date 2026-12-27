@@ -52,8 +52,9 @@ html[lang="zh-Hant"] .eyebrow{letter-spacing:.08em}
 .topbar__link:hover{color:#fff}
 .topbar__link svg{width:14px;height:14px;color:var(--cyan)}
 .lang{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
-.lang button{white-space:nowrap;border:0;background:none;color:#c8d4ee;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
-.lang button.is-on{background:var(--blue);color:#fff}
+.lang a{white-space:nowrap;color:#c8d4ee;font-size:12px;font-weight:700;line-height:1.65;padding:4px 10px;border-radius:999px;text-decoration:none}
+.lang a:hover{color:#fff}
+.lang a.is-on{background:var(--blue);color:#fff}
 
 /* ---------- header ---------- */
 .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:.25s}

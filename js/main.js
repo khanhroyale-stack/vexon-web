@@ -16,12 +16,18 @@
   const FORM_KEY = 'ce022dc4-b933-448e-9bba-d60b7aecd9be';
   const WA = 'https://wa.me/qr/5HLLGOSC5FNHI1';
 
-  let lang = 'vi';
-  try {
-    const q = new URLSearchParams(location.search).get('lang');
-    const saved = localStorage.getItem(KEY);
-    if (LANGS.includes(q)) lang = q; else if (LANGS.includes(saved)) lang = saved;
-  } catch (e) { /* private mode */ }
+  /* Each language has its own page: / (vi), /en, /zh. The page's <html lang> says which one this is. */
+  const URLS = { vi: '/', en: '/en', zh: '/zh' };
+  const lang = LANGS.find(l => HTML_LANG[l] === document.documentElement.lang) || 'vi';
+  if (lang === 'vi') {
+    // old links (/?lang=en) and visitors who chose a language before go to that language's page
+    let want = null;
+    try {
+      const q = new URLSearchParams(location.search).get('lang');
+      want = LANGS.includes(q) ? q : localStorage.getItem(KEY);
+    } catch (e) { /* private mode */ }
+    if (want === 'en' || want === 'zh') { location.replace(URLS[want] + location.hash); return; }
+  }
 
   const pick = o => (o && typeof o === 'object') ? (o[lang] || o.vi || '') : (o || '');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -40,15 +46,15 @@
       if (el.dataset.phVi === undefined) el.dataset.phVi = el.placeholder;
       el.placeholder = lang === 'vi' ? el.dataset.phVi : (el.dataset['ph' + lang[0].toUpperCase() + lang.slice(1)] || el.dataset.phVi);
     });
-    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('is-on', b.dataset.lang === lang));
     renderLeaders();
     const open = document.getElementById('drawer');
     if (open && !open.hidden && open.dataset.id) fillDrawer(open.dataset.id);
   }
-  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
-    lang = b.dataset.lang;
-    try { localStorage.setItem(KEY, lang); } catch (e) {}
-    applyLang();
+  // language switcher: remember the choice and keep the section the visitor is reading
+  document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => {
+    try { localStorage.setItem(KEY, a.dataset.lang); } catch (e) {}
+    const h = location.hash;
+    if (h && !(window.VX_TEAM || []).some(p => '#' + p.id === h)) a.href = URLS[a.dataset.lang] + h;
   }));
 
   /* ---------- leadership ---------- */
@@ -63,7 +69,7 @@
     box.innerHTML = window.VX_TEAM.map(p => `
       <article class="leader">
         <button type="button" class="leader__photo" data-person="${p.id}" aria-label="${esc(pick(L.more))}: ${esc(pick(p.name))}">
-          <img src="img/team/${p.id}.jpg?v=1" alt="${esc(pick(p.name))}" loading="lazy">
+          <img src="/img/team/${p.id}.jpg?v=1" alt="${esc(pick(p.name))}" loading="lazy">
           <span class="leader__tag">${esc(pick(p.tag))}</span>
         </button>
         <div class="leader__body">
@@ -80,7 +86,7 @@
     if (!p) return;
     document.getElementById('drawer-body').innerHTML = `
       <div class="dr-head">
-        <img src="img/team/${p.id}.jpg?v=1" alt="${esc(pick(p.name))}">
+        <img src="/img/team/${p.id}.jpg?v=1" alt="${esc(pick(p.name))}">
         <div>
           <p class="leader__area">${esc(pick(p.area))}</p>
           <h3 id="dr-name">${esc(pick(p.name))}</h3>
