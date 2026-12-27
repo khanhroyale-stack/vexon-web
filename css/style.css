@@ -237,7 +237,7 @@ html[lang="zh-Hant"] .hero h1{letter-spacing:0}
 /* ---------- CTA band with mascot ---------- */
 .cta-band{background:#fff;padding:20px 0 0}
 .cta-band__in{display:grid;grid-template-columns:200px 1fr auto;gap:36px;align-items:center;background:linear-gradient(135deg,#f3f7ff,#eaf4ff);border:1px solid #dbe6fb;border-radius:28px;padding:20px 44px 20px 28px}
-.cta-band__mascot{width:200px;mix-blend-mode:multiply}
+.cta-band__mascot{width:200px;aspect-ratio:687/1024;mix-blend-mode:multiply}
 .cta-band h2{font-size:clamp(24px,2.4vw,32px);font-weight:800;margin-bottom:8px}
 .cta-band p{color:var(--muted)}
 .cta-band__btns{display:flex;flex-direction:column;gap:12px}

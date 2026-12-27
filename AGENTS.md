@@ -58,13 +58,13 @@ Làm xong việc nào thì cập nhật file này (Hiện trạng, Việc tiếp
 
 1. Làm trên nhánh riêng (`git switch -c <tên-việc>`), không sửa thẳng `main`.
 2. Sửa file. Chữ trên trang: sửa trong `index.html` (cả `data-en`, `data-zh`), **không** sửa `en.html`, `zh.html`.
-3. Sửa CSS/JS thì tăng `?v=` tương ứng trong `index.html`. Hiện tại: `style.css?v=4`, `team.js?v=3`, `main.js?v=5`.
+3. Sửa CSS/JS thì tăng `?v=` tương ứng trong `index.html`. Hiện tại: `style.css?v=5`, `team.js?v=3`, `main.js?v=5`.
 4. Ảnh mới: chuyển sang `.webp`, ví dụ `ffmpeg -i a.jpg -vf scale=1200:-2 -c:v libwebp -quality 80 -map_metadata -1 a.webp`. Ảnh người: 864×1152.
 5. Chạy `node tools/build-lang.mjs` (phải báo `164 texts translated` hoặc số mới nếu thêm chữ).
 6. Xem thử: `npx wrangler dev` (mặc định http://127.0.0.1:8787, chạy cả `_redirects`). Kiểm tra `/`, `/en`, `/zh`, máy tính và điện thoại (390px), nút VI · EN · 繁中, khung hồ sơ ban lãnh đạo, ảnh không lỗi, console không có lỗi.
 7. Kiểm tra cấu hình: `npx wrangler deploy --dry-run` (không đẩy lên). Dòng "Read N files" đếm cả `.git` trước khi lọc, không phải lỗi.
 8. Hỏi người dùng → merge vào `main` (`git merge --ff-only`) → `git push origin main`.
-9. Kiểm tra web thật: chờ `https://vexon.vn/` có số `?v=` mới, so file trên web với file trong repo, thử link cũ (`/lien-he-bao-gia/` → `/#contact`, `/en/request-quote/` → `/en#contact`) và file nội bộ (`/AGENTS.md`, `/wrangler.jsonc`, `/tools/build-lang.mjs` phải ra 404).
+9. Kiểm tra web thật: chờ `https://vexon.vn/` có số `?v=` mới, so file trên web với file trong repo, thử link cũ (`/lien-he-bao-gia/` → `/#quote-form`, `/en/request-quote/` → `/en#quote-form`) và file nội bộ (`/AGENTS.md`, `/wrangler.jsonc`, `/tools/build-lang.mjs` phải ra 404).
 10. Nếu lỗi: Cloudflare → Worker `vexon` → **Deployments** → chọn bản cũ → **Rollback**.
 
 Dọn trước khi commit: Playwright tạo thư mục `.playwright-mcp/` ngay trong repo, xóa đi. `.wrangler/` đã nằm trong `.gitignore`.
@@ -85,6 +85,8 @@ Dọn trước khi commit: Playwright tạo thư mục `.playwright-mcp/` ngay t
 4. **Người quản trị dự phòng** cho tài khoản Cloudflare (người của công ty, dùng nút Invite), hoặc đổi email đăng nhập sang email công ty (phải bàn với công ty trước).
 5. **Hồ sơ Nguyễn Thị Thêm:** dòng nhỏ trên tên đang là "Điều hành & chiến lược" (trùng CEO). Người dùng chưa chốt có đổi thành "Logistics & chuỗi cung ứng" không. Bản tiếng Anh, tiếng Trung và câu tóm tắt do Claude soạn, nên nhờ chị Thêm đọc lại.
 
+6. **Kết quả rà soát web 27/12/2026, chờ công ty:** xác nhận hoặc bỏ các con số (99.8%, 100%, -30%, 85%, 4 SDGs, ±0.2%, "phản hồi trong 2 giờ"); thay email Gmail trên web bằng địa chỉ @vexon.vn chuyển tiếp về Gmail (người dùng tạo trong Email Routing trước); chốt khách chính (VEXON bán ốc vít hay chỉ đóng gói và vận chuyển) để chỉnh tiêu đề; bổ sung bằng chứng (khách hàng, chứng chỉ, kho, thời gian giao). Không gấp: trang dài trên điện thoại, nút nhỏ (VI/EN, "Xem hồ sơ", link chân trang). Tốc độ đã tốt (ảnh lớn nhất hiện sau khoảng 1,1 giây), không cần làm.
+
 Làm sau, không gấp:
 
 - Nhờ công ty xác nhận các con số (99,8%, 85%...) và việc đăng tên, ảnh đối tác Marmon.
@@ -94,7 +96,7 @@ Làm sau, không gấp:
 ## Nhật ký
 
 - **16/12/2026:** đưa code lên GitHub (ghép với commit README có sẵn trên GitHub). Nối GitHub với Cloudflare, deploy tự động đầu tiên thành công. Bật Email Routing. Thêm Nguyễn Thị Thêm vào ban lãnh đạo (3 cột). Điền khóa Web3Forms, người dùng xác nhận nhận được thư.
-- **27/12/2026:** bật xác minh 2 bước Cloudflare (người dùng tự làm). Bật Always Use HTTPS. Tách trang `/en`, `/zh` có sẵn chữ cho Google (hreflang, sitemap, `_redirects` mới), nút ngôn ngữ thành link. Chuyển ảnh sang WebP (3,4 MB → 1,6 MB). Search Console tạm dừng.
+- **27/12/2026:** bật xác minh 2 bước Cloudflare (người dùng tự làm). Bật Always Use HTTPS. Tách trang `/en`, `/zh` có sẵn chữ cho Google (hreflang, sitemap, `_redirects` mới), nút ngôn ngữ thành link. Chuyển ảnh sang WebP (3,4 MB → 1,6 MB). Search Console tạm dừng. Rà soát web (improve-website): các nút báo giá và link báo giá cũ giờ trỏ thẳng tới form `#quote-form` (trước là `#contact`, trên điện thoại form nằm dưới hơn một màn hình); giữ chỗ cho ảnh mascot để trang không bị nhảy khi cuộn tới form. Nút "Liên hệ" vẫn trỏ `#contact`.
 
 ## Nguyên tắc
 
