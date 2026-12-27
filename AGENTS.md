@@ -85,7 +85,7 @@ Dọn trước khi commit: Playwright tạo thư mục `.playwright-mcp/` ngay t
 4. **Người quản trị dự phòng** cho tài khoản Cloudflare (người của công ty, dùng nút Invite), hoặc đổi email đăng nhập sang email công ty (phải bàn với công ty trước).
 5. **Hồ sơ Nguyễn Thị Thêm:** dòng nhỏ trên tên đang là "Điều hành & chiến lược" (trùng CEO). Người dùng chưa chốt có đổi thành "Logistics & chuỗi cung ứng" không. Bản tiếng Anh, tiếng Trung và câu tóm tắt do Claude soạn, nên nhờ chị Thêm đọc lại.
 
-6. **Kết quả rà soát web 27/12/2026, chờ công ty:** xác nhận hoặc bỏ các con số (99.8%, 100%, -30%, 85%, 4 SDGs, ±0.2%, "phản hồi trong 2 giờ"); thay email Gmail trên web bằng địa chỉ @vexon.vn chuyển tiếp về Gmail (người dùng tạo trong Email Routing trước); chốt khách chính (VEXON bán ốc vít hay chỉ đóng gói và vận chuyển) để chỉnh tiêu đề; bổ sung bằng chứng (khách hàng, chứng chỉ, kho, thời gian giao). Không gấp: trang dài trên điện thoại, nút nhỏ (VI/EN, "Xem hồ sơ", link chân trang). Tốc độ đã tốt (ảnh lớn nhất hiện sau khoảng 1,1 giây), không cần làm.
+6. **Kết quả rà soát web 27/12/2026, chờ công ty:** xác nhận hoặc bỏ các con số (99.8%, 100%, -30%, 85%, 4 SDGs, ±0.2%, "phản hồi trong 2 giờ"); thay email Gmail trên web bằng địa chỉ @vexon.vn chuyển tiếp về Gmail (người dùng tạo trong Email Routing trước); chốt khách chính (VEXON bán ốc vít hay chỉ đóng gói và vận chuyển) để chỉnh tiêu đề; bổ sung bằng chứng (khách hàng, chứng chỉ, kho, thời gian giao). Trang dài trên điện thoại: chưa chuyển phần ESG/lộ trình vì thanh "Báo giá" dưới màn hình đã nhảy thẳng tới form; người dùng muốn thì chuyển xuống dưới form và sửa thứ tự menu cho khớp. Tốc độ đã tốt (ảnh lớn nhất hiện sau khoảng 1,1 giây), không cần làm.
 
 Làm sau, không gấp:
 
@@ -96,7 +96,7 @@ Làm sau, không gấp:
 ## Nhật ký
 
 - **16/12/2026:** đưa code lên GitHub (ghép với commit README có sẵn trên GitHub). Nối GitHub với Cloudflare, deploy tự động đầu tiên thành công. Bật Email Routing. Thêm Nguyễn Thị Thêm vào ban lãnh đạo (3 cột). Điền khóa Web3Forms, người dùng xác nhận nhận được thư.
-- **27/12/2026:** bật xác minh 2 bước Cloudflare (người dùng tự làm). Bật Always Use HTTPS. Tách trang `/en`, `/zh` có sẵn chữ cho Google (hreflang, sitemap, `_redirects` mới), nút ngôn ngữ thành link. Chuyển ảnh sang WebP (3,4 MB → 1,6 MB). Search Console tạm dừng. Rà soát web (improve-website): các nút báo giá và link báo giá cũ giờ trỏ thẳng tới form `#quote-form` (trước là `#contact`, trên điện thoại form nằm dưới hơn một màn hình); giữ chỗ cho ảnh mascot để trang không bị nhảy khi cuộn tới form. Nút "Liên hệ" vẫn trỏ `#contact`.
+- **27/12/2026:** bật xác minh 2 bước Cloudflare (người dùng tự làm). Bật Always Use HTTPS. Tách trang `/en`, `/zh` có sẵn chữ cho Google (hreflang, sitemap, `_redirects` mới), nút ngôn ngữ thành link. Chuyển ảnh sang WebP (3,4 MB → 1,6 MB). Search Console tạm dừng. Rà soát web (improve-website): các nút báo giá và link báo giá cũ giờ trỏ thẳng tới form `#quote-form` (trước là `#contact`, trên điện thoại form nằm dưới hơn một màn hình); giữ chỗ cho ảnh mascot để trang không bị nhảy khi cuộn tới form. Nút "Liên hệ" vẫn trỏ `#contact`. Nới vùng bấm cho nút và link nhỏ trên màn hình cảm ứng (`@media (pointer:coarse)` cuối `style.css`), máy tính không đổi. Bỏ khoảng trắng thừa ở chân trang (`.footer` không còn `margin-top`; khung icon SVG ẩn đặt `width:0;height:0`).
 
 ## Nguyên tắc
 
