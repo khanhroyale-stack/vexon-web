@@ -427,3 +427,12 @@ html[lang="zh-Hant"] .hero h1{letter-spacing:0}
   .drawer__body{padding:20px 22px 36px}
   .dr-head img{width:96px;height:120px}
 }
+
+/* touch screens: tap areas of at least ~36-44px */
+@media (pointer:coarse){
+  .lang a{padding:8px 12px}
+  .topbar__link{padding:8px 0}
+  .leader__more{padding:10px 0}
+  .cinfo b a{display:inline-block;padding:6px 0}
+  .footer__grid > div > a{padding:6px 0;margin-bottom:4px}
+}
