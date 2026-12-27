@@ -58,7 +58,7 @@ Làm xong việc nào thì cập nhật file này (Hiện trạng, Việc tiếp
 
 1. Làm trên nhánh riêng (`git switch -c <tên-việc>`), không sửa thẳng `main`.
 2. Sửa file. Chữ trên trang: sửa trong `index.html` (cả `data-en`, `data-zh`), **không** sửa `en.html`, `zh.html`.
-3. Sửa CSS/JS thì tăng `?v=` tương ứng trong `index.html`. Hiện tại: `style.css?v=6`, `team.js?v=3`, `main.js?v=5`.
+3. Sửa CSS/JS thì tăng `?v=` tương ứng trong `index.html`. Hiện tại: `style.css?v=7`, `team.js?v=3`, `main.js?v=5`.
 4. Ảnh mới: chuyển sang `.webp`, ví dụ `ffmpeg -i a.jpg -vf scale=1200:-2 -c:v libwebp -quality 80 -map_metadata -1 a.webp`. Ảnh người: 864×1152.
 5. Chạy `node tools/build-lang.mjs` (phải báo `164 texts translated` hoặc số mới nếu thêm chữ).
 6. Xem thử: `npx wrangler dev` (mặc định http://127.0.0.1:8787, chạy cả `_redirects`). Kiểm tra `/`, `/en`, `/zh`, máy tính và điện thoại (390px), nút VI · EN · 繁中, khung hồ sơ ban lãnh đạo, ảnh không lỗi, console không có lỗi.
